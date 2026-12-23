@@ -1,0 +1,26 @@
+// Site-ul pe Cloudflare Workers (fisiere statice, gratuit, cereri netaxate).
+// scripts/site-github.sh il pune langa site-ul construit, in repo-ul public.
+// Comanda de publicare din Cloudflare ramane cea pusa de Kaizen pe 11
+// noiembrie 2026: npx wrangler deploy --assets=. --name=cxr-todo-site
+// --compatibility-date=2026-01-01 (ce e in comanda bate ce e aici).
+{
+  "name": "cxr-todo-site",
+  "compatibility_date": "2026-01-01",
+  // Adresa veche ramane pornita: aplicatiile instalate isi iau de aici
+  // versiunea noua, iar linkurile deja trimise merg mai departe.
+  "workers_dev": true,
+  // Domeniul propriu (Kaizen, 1 decembrie 2026, cumparat la Cloudflare):
+  // aceleasi doua domenii ca in panou (Workers & Pages -> cxr-todo-site ->
+  // Domains), scrise si aici ca publicarea sa le pastreze.
+  "routes": [
+    { "pattern": "cxr-to-do.com", "custom_domain": true },
+    { "pattern": "www.cxr-to-do.com", "custom_domain": true }
+  ],
+  // Fara adrese de previzualizare pentru versiunile vechi.
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    // Adresa necunoscuta: pagina 404 a site-ului, cu codul 404.
+    "not_found_handling": "404-page"
+  }
+}
